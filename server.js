@@ -23,7 +23,7 @@ webpush.setVapidDetails('mailto:crypto-projector@localhost', state.vapid.publicK
 function loadState() {
   try {
     return { subscriptions: [], tests: [], signals: {}, active: {}, ...JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) };
-  } catch {
+  } catch (err) {
     return { subscriptions: [], tests: [], signals: {}, active: {} };
   }
 }
