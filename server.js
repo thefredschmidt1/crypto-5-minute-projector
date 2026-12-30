@@ -24,6 +24,10 @@ function loadState() {
   try {
     return { subscriptions: [], tests: [], signals: {}, active: {}, ...JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) };
   } catch (err) {
+      } catch (err) {
+    if (err.code !== 'ENOENT') throw err;    // ← new line
+    return { subscriptions: [], tests: [], sig...   // already there
+  }
     return { subscriptions: [], tests: [], signals: {}, active: {} };
   }
 }
